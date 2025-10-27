@@ -1,75 +1,27 @@
-# Nuxt Minimal Starter
+# Nuxt Content + Nuxt SEO Bug Reproduction
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+This repository demonstrates a bug where `asSeoCollection` ignores custom schema fields.
 
-## Setup
+## The Bug
 
-Make sure to install dependencies:
+When passing a `schema` parameter to `asSeoCollection`, custom fields are not created in the SQLite database.
 
-```bash
-# npm
-npm install
+## Reproduction Steps
 
-# pnpm
-pnpm install
+1. `pnpm install`
+2. `pnpm dev`
+3. Visit `http://localhost:3000`
+4. See error: `SqliteError: no such column: published`
 
-# yarn
-yarn install
+## Expected vs Actual
 
-# bun
-bun install
-```
+- **Expected**: Both SEO fields and custom schema fields (`published`, `date`) available
+- **Actual**: Only SEO fields created, custom fields ignored
 
-## Development Server
+## Workaround
 
-Start the development server on `http://localhost:3000`:
+See `content.config.ts` - uncomment the "Fixed version" and comment out the "Broken version".
 
-```bash
-# npm
-npm run dev
+## Issue
 
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Filed at: [link to issue once created]
